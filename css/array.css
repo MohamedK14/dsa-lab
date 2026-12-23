@@ -145,3 +145,40 @@ details.analogy p {
     transform: scale(0.85);
     color: var(--muted);
 }
+
+/* Growing the array: the stage holds two rooms for a moment. */
+.stage {
+    position: relative;
+}
+
+.room-label {
+    margin-top: 6px;
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.new-room .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 34px 12px;
+    padding-top: 28px;
+    min-height: 100px;
+}
+
+/* An old slot whose value has been copied out. */
+.slot.filled.lifted {
+    border: 3px dashed var(--muted);
+    background: rgba(255, 255, 255, 0.12);
+    color: transparent;
+}
+
+/* The copy of a slot that travels to the new room. */
+.slot.fly {
+    position: absolute;
+    z-index: 5;
+    margin: 0;
+    pointer-events: none;
+    box-shadow: 0 8px 0 color-mix(in srgb, var(--accent) 40%, transparent);
+}
