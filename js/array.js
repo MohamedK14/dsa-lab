@@ -9,14 +9,15 @@ function draw() {
     document.getElementById("cap").textContent = capacity;
     let html = "";
     for (let i = 0; i < capacity; i++) {
+        // Every slot carries a small badge with its index above it.
         if (i < data.length) {
-            html += `<div class="slot filled">${data[i]}</div>`;
+            html += `<div class="slot filled"><span class="idx">${i}</span>${data[i]}</div>`;
         } else {
-            html += `<div class="slot"></div>`;
+            html += `<div class="slot"><span class="idx">${i}</span></div>`;
         }
     }
     if (capacity === 0) {
-        html = '<p class="empty">The array is empty. Capacity is 0, so there are no slots yet.</p>';
+        html = '<p class="empty">No slots yet. Press push_back.</p>';
     }
     document.getElementById("slots").innerHTML = html;
 }
