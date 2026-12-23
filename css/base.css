@@ -18,6 +18,12 @@
     --line: #7a6fb5;    /* neutral lines and outlines */
 
     --accent: var(--yellow); /* each page overrides this, see below */
+
+    /* Fonts. The Google Fonts link in index.html loads the first name in each
+       list (with font-display: swap); the rest are fallbacks. */
+    --font-head: "Fredoka", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 /* Each structure has its own accent colour, set on its page and its card. The
@@ -39,15 +45,49 @@
 body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: system-ui, sans-serif;
+    font-family: var(--font-body);
     max-width: 960px;
     margin: 0 auto;
     padding: 24px;
 }
 
 h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 6vw, 2.4rem);
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+h1,
 .home>p {
     text-align: center;
+}
+
+/* Numbers and code-like text use the monospace font. */
+input[type="number"],
+.tree-node text,
+.graph-node text,
+.bar span,
+.copy,
+.plate,
+.person,
+.ll-value,
+.slot,
+b {
+    font-family: var(--font-mono);
 }
 
 button {
@@ -56,6 +96,7 @@ button {
     border: none;
     border-radius: 8px;
     padding: 10px 16px;
+    font-family: var(--font-head);
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
@@ -155,6 +196,7 @@ body:has(.page:target) .home {
 
 input[type="number"],
 select {
+    font-family: var(--font-body);
     background: var(--panel);
     color: var(--text);
     border: 1px solid var(--line);
