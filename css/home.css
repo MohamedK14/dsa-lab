@@ -1,50 +1,112 @@
+/* The bar at the top: wordmark on the left, a short tagline on the right. */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 20px;
+    background: var(--panel);
+    border: 3px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--line) 35%, transparent);
+}
+
+.wordmark {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.w-dsa {
+    color: var(--yellow);
+}
+
+.w-lab {
+    color: var(--pink);
+}
+
+.header-tag {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.home h1 {
+    margin: 40px 0 8px;
+    text-shadow: 4px 4px 0 var(--pink);
+}
+
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-top: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin: 28px 6px 0 0;
 }
 
 .card {
     display: block;
     background: var(--panel);
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    padding: 20px;
+    border: 3px solid var(--accent);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 40%, transparent);
+    padding: 18px 20px 20px;
     text-decoration: none;
     color: inherit;
-    transition: transform 0.15s, border-color 0.15s;
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.card:hover {
-    transform: translateY(-3px);
-    border-color: var(--text);
+/* Lifts up and tilts, and its shadow grows. */
+.card:hover,
+.card:focus-visible {
+    transform: translate(-4px, -4px) rotate(-1deg);
+    box-shadow: 10px 10px 0 color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.card-icon {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 2.6rem;
+    line-height: 1.2;
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    color: var(--accent);
+}
+
+.card p {
+    margin: 0;
 }
 
 #did-you-know {
     margin-top: 32px;
-    padding: 16px 20px;
+    padding: 16px 22px 20px;
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    border-radius: 8px;
+    border: 3px solid var(--accent);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 40%, transparent);
+    margin-right: 6px;
 }
 
 #did-you-know h3 {
     margin: 0 0 8px;
+    color: var(--accent);
 }
 
 #story-time {
     margin-top: 16px;
-    padding: 16px 20px;
+    padding: 16px 22px 20px;
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    border-radius: 8px;
+    border: 3px solid var(--accent);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 40%, transparent);
+    margin-right: 6px;
 }
 
 #story-time h3 {
     margin: 0 0 8px;
+    color: var(--accent);
 }
 
 #story-time p {
