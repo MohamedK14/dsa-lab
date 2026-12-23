@@ -147,6 +147,24 @@ fallbacks, so the site still works offline.
 The CSS needs `color-mix()` and `:has()`, which current Chrome, Edge, Firefox
 and Safari all support.
 
+## Readability rules
+
+- Body text is 18px with a 1.6 line height. Nothing is smaller than 16px,
+  except tiny index labels (queue and linked list labels, bar numbers), which
+  are 14px at least. Numbers inside the SVG tree drawings are 14px, and the
+  drawing scales with the screen.
+- Every text colour is at least 4.5:1 against the background it sits on, and
+  every border or outline that carries meaning is at least 3:1. The check is a
+  small script that reads the colour variables from `css/base.css` and works out
+  the WCAG ratio for each pair the site uses (all seven accents on the page
+  and panel colours, ink text on every accent, muted text, outlines).
+- Buttons, inputs and selects are at least 48px tall with 18px text.
+- The Array page keeps its message line, buttons, and stats under the stage.
+  The index badges and the "No slots yet. Press push_back." placeholder are
+  drawn by CSS (a counter and an `::after`), so `js/array.js` did not change.
+  The sentence the script writes for capacity 0 is still in the page for
+  screen readers.
+
 ## Choices made
 
 - IDs on each page have a prefix (`stack-`, `queue-`, `list-`, `bt-`, `bst-`,
