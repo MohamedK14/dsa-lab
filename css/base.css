@@ -46,6 +46,8 @@ body {
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
     max-width: 960px;
     margin: 0 auto;
     padding: 24px;
@@ -95,9 +97,10 @@ button {
     color: var(--ink);
     border: none;
     border-radius: 14px;
-    padding: 11px 20px;
+    min-height: 48px;
+    padding: 9px 22px;
     font-family: var(--font-head);
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 4px 0 var(--accent-dark);
@@ -130,13 +133,14 @@ summary:focus-visible {
 
 small {
     color: var(--muted);
+    font-size: 16px;
 }
 
 button.ghost {
     background: transparent;
     color: var(--text);
     border: 3px solid var(--accent);
-    padding: 8px 17px;
+    padding: 6px 19px;
     box-shadow: none;
 }
 
@@ -145,8 +149,9 @@ button.ghost:active:not(:disabled) {
 }
 
 .info-btn {
-    width: 32px;
-    height: 32px;
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
     padding: 0;
     margin-left: 10px;
     border-radius: 50%;
@@ -155,7 +160,7 @@ button.ghost:active:not(:disabled) {
     border: 3px solid var(--accent);
     box-shadow: none;
     font-family: var(--font-head);
-    font-size: 16px;
+    font-size: 20px;
     font-style: normal;
     vertical-align: middle;
     cursor: pointer;
@@ -234,12 +239,14 @@ select {
     color: var(--text);
     border: 3px solid var(--line);
     border-radius: 12px;
-    padding: 8px 12px;
-    font-size: 16px;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 6px 12px;
+    font-size: 18px;
 }
 
 input[type="number"] {
-    width: 110px;
+    width: 120px;
 }
 
 select {
@@ -307,7 +314,7 @@ button.ghost:disabled {
 
 .tree-node text {
     fill: var(--ink);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-anchor: middle;
     dominant-baseline: central;
@@ -315,7 +322,7 @@ button.ghost:disabled {
 
 .tree-node .tree-badge {
     fill: var(--yellow);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .tree-node.current circle {

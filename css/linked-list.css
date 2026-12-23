@@ -42,7 +42,7 @@
     border-left: 2px solid var(--accent-dark);
     background: var(--panel);
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .ll-node.new {
@@ -77,7 +77,7 @@
 .ll-label,
 .ll-null {
     font-weight: 600;
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .ll-label {
