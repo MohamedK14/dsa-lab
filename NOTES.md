@@ -46,6 +46,36 @@ was written earlier and still uses globals (`data`, `capacity`, `next`,
 A dynamic array. `capacity` starts at 0 and doubles when full: 1, 2, 4, 8, 16.
 The demo stops at 15 items. Popping keeps the capacity.
 
+#### Array animations
+All durations are constants at the top of `js/array.js`:
+
+| Constant | ms | What |
+|---|---|---|
+| `POP_IN_MS` | 350 | new value pops in (scale 0.4 > 1.15 > 1, overshoot easing, colour flash) |
+| `POP_OUT_MS` | 400 | popped value shrinks and fades to a ghost |
+| `RESIZE_PAUSE_MS` | 500 | "Room is full!" pause |
+| `ROOM_SLIDE_MS` | 400 | new row slides in, and later slides up into place |
+| `COPY_MS` | 450 | one value travelling along its arc (`ARC_PX` = 50 high) |
+| `COPY_STAGGER_MS` | 120 | gap between values leaving |
+| `FREE_MS` | 400 | old row fades and shrinks away |
+
+A resize at capacity 8 takes about 3.1 seconds in total (capacity 4 about 2.6).
+
+- A popped value stays in its slot as a struck-through ghost until push_back
+  overwrites it, or a resize or Reset clears it. That shows pop only ignores
+  the value. Ghosts are the `stale` array.
+- The resize is `growAndPush()`. It uses the FLIP idea: measure the old and new
+  slot positions, then animate a copy of the slot with the Web Animations API.
+  `capacity`, `data` and `next` change only at the end, so cancelling leaves
+  the old state intact.
+- It runs on the shared run token. Reset (or leaving the page) cancels it and
+  `clearStage()` removes the temporary rows and copies. push_back and pop_back
+  are disabled while it runs, Reset stays enabled.
+- With `prefers-reduced-motion` on, nothing travels: the rows swap with a
+  150ms fade and the pop animations are skipped.
+- Animation timing can't be checked with headless Chrome's virtual time (the
+  animation clock does not advance), so the tests ran in real time.
+
 ### Sorting (`sorting.js`, `algorithms.js`)
 Each algorithm is a generator that sorts the array and `yield`s a step
 (`compare`, `swap`, `move`, `pivot`, `sorted`). The page takes one step at a
@@ -161,9 +191,7 @@ and Safari all support.
 - Buttons, inputs and selects are at least 48px tall with 18px text.
 - The Array page keeps its message line, buttons, and stats under the stage.
   The index badges and the "No slots yet. Press push_back." placeholder are
-  drawn by CSS (a counter and an `::after`), so `js/array.js` did not change.
-  The sentence the script writes for capacity 0 is still in the page for
-  screen readers.
+  rendered by `js/array.js`.
 
 ## Choices made
 
