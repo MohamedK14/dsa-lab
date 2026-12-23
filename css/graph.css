@@ -23,8 +23,8 @@
 .graph-side {
     flex: 1 1 180px;
     max-width: 260px;
-    background: #171d25;
-    border: 1px solid #2b3644;
+    background: var(--panel);
+    border: 1px solid var(--line);
     border-radius: 8px;
     padding: 4px 16px 12px;
 }
@@ -47,67 +47,63 @@
 #graph-waiting li:not(.empty) {
     width: 32px;
     height: 32px;
-    border: 2px solid #ffb454;
+    border: 2px solid var(--yellow);
     border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .graph-edge {
-    stroke: #4a5565;
-    stroke-width: 2;
+    stroke: var(--line);
+    stroke-width: 3;
 }
 
 .graph-edge.used {
-    stroke: #3ddc97;
-    stroke-width: 4;
+    stroke: var(--mint);
+    stroke-width: 5;
 }
 
 .graph-node circle {
-    fill: #22405f;
-    stroke: #4aa3ff;
-    stroke-width: 2;
+    fill: var(--accent);
+    stroke: var(--ink);
+    stroke-width: 3;
 }
 
 .graph-node text {
-    fill: #ffffff;
+    fill: var(--ink);
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     text-anchor: middle;
     dominant-baseline: central;
 }
 
 .graph-node.waiting circle {
-    stroke: #ffb454;
+    fill: var(--panel);
+    stroke: var(--yellow);
     stroke-width: 3;
     stroke-dasharray: 5 3;
 }
 
+.graph-node.waiting text {
+    fill: var(--yellow);
+}
+
 .graph-node.current circle {
-    fill: #6b4a1f;
-    stroke: #ffb454;
+    fill: var(--yellow);
+    stroke: var(--text);
     stroke-width: 5;
 }
 
 .graph-node.visited circle {
-    fill: #17503a;
-    stroke: #3ddc97;
+    fill: var(--panel);
+    stroke: var(--mint);
+    stroke-width: 4;
 }
 
-#graph-page select {
-    background: #171d25;
-    color: #e6edf3;
-    border: 1px solid #2b3644;
-    border-radius: 8px;
-    padding: 9px 10px;
-    font-size: 15px;
-    min-width: 62px;
-}
-
-#graph-page select:disabled {
-    opacity: 0.45;
+.graph-node.visited text {
+    fill: var(--mint);
 }
 
 #graph-page .controls+.controls {

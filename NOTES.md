@@ -104,6 +104,49 @@ A node's column is its position in the in-order list and its row is its depth,
 so nodes never overlap, even when the tree is a straight line. On narrow
 screens a big tree scrolls inside its box and follows the highlighted node.
 
+## Design system
+
+The look is playful and chunky: grape background, bright colours, thick
+borders and hard (not blurry) shadows. All of it comes from CSS variables at
+the top of `css/base.css`.
+
+**Colours.** `--bg` `--panel` `--ink` `--text` `--muted` and the accents
+`--blue` `--pink` `--yellow` `--mint` `--orange` `--purple` `--cyan`. Two extras
+were added: `--panel-2` (a lighter panel) and `--line` (neutral outlines).
+No CSS file contains a hard-coded colour outside that list.
+
+**Accents.** Each structure has a class on its page section and its home card:
+`accent-blue` (array), `accent-pink` (stack, red-black), `accent-yellow`
+(queue), `accent-mint` (linked list, graph), `accent-orange` (binary tree,
+sorting), `accent-purple` (BST), `accent-cyan` (AVL). The class sets `--accent`,
+plus `--accent-dark` (button shadows, edges) and `--accent-soft` (tinted
+fills). Pages use `var(--accent)` for buttons, borders, links and filled items.
+
+**Fixed meanings.** Some colours do not follow the accent, so they are never
+confused with it: yellow is "looking at this", mint is "visited / found", pink
+is "moving", purple is "pivot". Unsorted bars are blue, not orange. On the
+linked list page (mint accent) "found" uses cyan. The Red-Black page uses pink
+for red nodes and an ink fill for black nodes.
+
+**Fonts.** Google Fonts, loaded in `index.html` with `display=swap`: Fredoka
+(headings, buttons), Nunito (body), JetBrains Mono (numbers and values). The
+variables are `--font-head`, `--font-body` and `--font-mono`, each with system
+fallbacks, so the site still works offline.
+
+**Components.**
+- Buttons: filled with the accent, ink text, rounded, with a 4px darker shadow
+  underneath. They wiggle on hover and sink into the shadow when pressed.
+- Ghost buttons: transparent with a 3px accent outline.
+- Panels (`.analogy`, `.info-panel`, cards, the home boxes): 3px accent border
+  and a hard 6px offset shadow at low opacity.
+- Cards lift, tilt about 1 degree and grow their shadow on hover.
+- Inputs: 3px borders, rounded, accent border on focus.
+- `prefers-reduced-motion: reduce` switches off every animation and
+  transition (wiggles, bounces, slides).
+
+The CSS needs `color-mix()` and `:has()`, which current Chrome, Edge, Firefox
+and Safari all support.
+
 ## Choices made
 
 - IDs on each page have a prefix (`stack-`, `queue-`, `list-`, `bt-`, `bst-`,

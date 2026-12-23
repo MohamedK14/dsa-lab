@@ -16,12 +16,12 @@
     width: 54px;
     height: 54px;
     margin-top: 24px;
-    border: 2px solid #4aa3ff;
+    border: 2px solid var(--accent-dark);
     border-radius: 8px;
-    background: rgba(74, 163, 255, 0.35);
-    color: #ffffff;
+    background: var(--accent);
+    color: var(--ink);
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -37,8 +37,8 @@
 }
 
 .person.peek {
-    border-color: #3ddc97;
-    background: rgba(61, 220, 151, 0.35);
+    border-color: color-mix(in srgb, var(--mint) 55%, black);
+    background: var(--mint);
 }
 
 .q-label {
@@ -48,7 +48,7 @@
     transform: translateX(-50%);
     margin-bottom: 4px;
     white-space: nowrap;
-    color: #3ddc97;
+    color: var(--mint);
     font-size: 12px;
     font-weight: 600;
 }

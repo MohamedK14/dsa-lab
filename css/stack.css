@@ -7,18 +7,18 @@
     min-height: 60px;
     margin: 20px 0;
     padding: 10px 0;
-    border-bottom: 3px solid #4a5565;
+    border-bottom: 3px solid var(--line);
 }
 
 .plate {
     position: relative;
     width: 150px;
     height: 34px;
-    border: 2px solid #4aa3ff;
+    border: 2px solid var(--accent-dark);
     border-radius: 8px;
-    background: rgba(74, 163, 255, 0.35);
-    color: #ffffff;
-    font-weight: 600;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -30,8 +30,8 @@
 }
 
 .plate.peek {
-    border-color: #3ddc97;
-    background: rgba(61, 220, 151, 0.35);
+    border-color: color-mix(in srgb, var(--mint) 55%, black);
+    background: var(--mint);
 }
 
 .top-arrow {
@@ -39,7 +39,7 @@
     left: 100%;
     margin-left: 12px;
     white-space: nowrap;
-    color: #3ddc97;
+    color: var(--mint);
     font-size: 14px;
 }
 

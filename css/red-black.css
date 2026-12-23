@@ -10,28 +10,39 @@
 }
 
 #red-black-page .tree-node.red circle {
-    fill: #c0344d;
-    stroke: #ff8a9c;
-    stroke-width: 2;
+    fill: var(--pink);
+    stroke: var(--ink);
+    stroke-width: 3;
 }
 
 #red-black-page .tree-node.black circle {
-    fill: #05070a;
-    stroke: #8b98a8;
-    stroke-width: 2;
+    fill: var(--ink);
+    stroke: var(--muted);
+    stroke-width: 3;
+}
+
+#red-black-page .tree-node.black text:not(.tree-badge) {
+    fill: var(--text);
 }
 
 #red-black-page .tree-node.visited circle {
-    stroke: #4aa3ff;
-    stroke-width: 4;
+    stroke: var(--cyan);
+    stroke-width: 5;
 }
 
 #red-black-page .tree-node.current circle {
-    stroke: #ffb454;
-    stroke-width: 5;
+    stroke: var(--yellow);
+    stroke-width: 6;
 }
 
 #red-black-page .tree-node.found circle {
-    stroke: #3ddc97;
-    stroke-width: 5;
+    stroke: var(--mint);
+    stroke-width: 6;
+}
+
+/* These nodes keep their red or black fill, so only the outline changes. */
+#red-black-page .tree-node.red.visited text:not(.tree-badge),
+#red-black-page .tree-node.red.current text:not(.tree-badge),
+#red-black-page .tree-node.red.found text:not(.tree-badge) {
+    fill: var(--ink);
 }

@@ -1,10 +1,11 @@
-/* One colour per role. The bars and the legend share these. */
+/* One colour per role. The bars and the legend share these. Unsorted bars use
+   blue (not the page accent) so they never look like "comparing" (yellow). */
 #sorting-page {
-    --bar-default: #4aa3ff;
-    --bar-comparing: #ffb454;
-    --bar-moving: #ff6b81;
-    --bar-pivot: #b48cff;
-    --bar-done: #3ddc97;
+    --bar-default: var(--blue);
+    --bar-comparing: var(--yellow);
+    --bar-moving: var(--pink);
+    --bar-pivot: var(--purple);
+    --bar-done: var(--mint);
 }
 
 #sort-bars {
@@ -14,7 +15,7 @@
     height: 220px;
     margin: 20px 0 12px;
     padding-top: 22px;
-    border-bottom: 3px solid #4a5565;
+    border-bottom: 3px solid var(--line);
 }
 
 .bar-slot {
@@ -39,7 +40,7 @@
     right: 0;
     text-align: center;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 20px;
 }
 
@@ -85,21 +86,21 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    border: 1px solid #4a5565;
+    border: 1px solid var(--line);
     border-radius: 4px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 /* A thicker, lighter edge marks where the second half starts. */
 .copy.second-half {
-    border-left: 3px solid #e6edf3;
+    border-left: 3px solid var(--text);
 }
 
 .copy.comparing {
     border-color: var(--bar-comparing);
     background: var(--bar-comparing);
-    color: #06121f;
+    color: var(--ink);
 }
 
 .legend {
@@ -110,7 +111,7 @@
     padding: 0;
     list-style: none;
     font-size: 13px;
-    color: #c5cfdb;
+    color: var(--text);
 }
 
 .legend li::before {
@@ -140,27 +141,13 @@
     background: var(--bar-done);
 }
 
-#sorting-page select {
-    background: #171d25;
-    color: #e6edf3;
-    border: 1px solid #2b3644;
-    border-radius: 8px;
-    padding: 9px 10px;
-    font-size: 15px;
-}
-
-#sorting-page select:disabled,
-#sorting-page input:disabled {
-    opacity: 0.45;
-}
-
 .sort-settings {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 24px;
     margin-top: 12px;
     font-size: 14px;
-    color: #c5cfdb;
+    color: var(--text);
 }
 
 .sort-settings label {
@@ -170,7 +157,7 @@
 }
 
 .sort-settings input {
-    accent-color: #4aa3ff;
+    accent-color: var(--accent);
 }
 
 #sort-go {

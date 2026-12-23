@@ -1,6 +1,44 @@
+/* Design tokens. Every colour in the site comes from these variables. */
+:root {
+    --bg: #15102b;      /* deep grape: page background */
+    --panel: #1e1740;   /* boxes and cards */
+    --ink: #0b0818;     /* dark text that sits on bright colours */
+    --text: #fff8ec;    /* warm white: normal text */
+    --muted: #b9b0d9;   /* quieter text */
+
+    --blue: #3d8bff;
+    --pink: #ff4d8d;
+    --yellow: #ffd23f;
+    --mint: #2ee6a6;
+    --orange: #ff8a3d;
+    --purple: #9b6bff;
+    --cyan: #3fe0ff;
+
+    --panel-2: #2c2360; /* a lighter panel, for fills inside boxes */
+    --line: #7a6fb5;    /* neutral lines and outlines */
+
+    --accent: var(--yellow); /* each page overrides this, see below */
+}
+
+/* Each structure has its own accent colour, set on its page and its card. The
+   two helper variables are worked out from --accent on the same element. */
+.accent-blue { --accent: var(--blue); }
+.accent-pink { --accent: var(--pink); }
+.accent-yellow { --accent: var(--yellow); }
+.accent-mint { --accent: var(--mint); }
+.accent-orange { --accent: var(--orange); }
+.accent-purple { --accent: var(--purple); }
+.accent-cyan { --accent: var(--cyan); }
+
+:root,
+[class*="accent-"] {
+    --accent-dark: color-mix(in srgb, var(--accent) 55%, black); /* button shadows, edges */
+    --accent-soft: color-mix(in srgb, var(--accent) 22%, var(--panel)); /* tinted fills */
+}
+
 body {
-    background-color: #0f1419;
-    color: #e6edf3;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: system-ui, sans-serif;
     max-width: 960px;
     margin: 0 auto;
@@ -13,8 +51,8 @@ h1,
 }
 
 button {
-    background: #4aa3ff;
-    color: #06121f;
+    background: var(--accent);
+    color: var(--ink);
     border: none;
     border-radius: 8px;
     padding: 10px 16px;
@@ -24,13 +62,13 @@ button {
 }
 
 small {
-    color: #8b98a8;
+    color: var(--muted);
 }
 
 button.ghost {
     background: transparent;
-    color: #e6edf3;
-    border: 1px solid #2b3644;
+    color: var(--text);
+    border: 1px solid var(--line);
 }
 
 .info-btn {
@@ -40,8 +78,8 @@ button.ghost {
     margin-left: 8px;
     border-radius: 50%;
     background: transparent;
-    color: #8b98a8;
-    border: 1px solid #2b3644;
+    color: var(--muted);
+    border: 1px solid var(--line);
     font-family: serif;
     font-size: 14px;
     font-style: italic;
@@ -50,18 +88,18 @@ button.ghost {
 }
 
 .info-btn:hover {
-    color: #4aa3ff;
-    border-color: #4aa3ff;
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 .info-panel {
-    background: #171d25;
-    border: 1px solid #2b3644;
-    border-left: 4px solid #4aa3ff;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
     border-radius: 8px;
     padding: 4px 16px;
     margin: 12px 0;
-    color: #c5cfdb;
+    color: var(--text);
 }
 
 .page {
@@ -79,9 +117,9 @@ body:has(.page:target) .home {
 /* Shared page parts: analogy callout, buttons row, message line */
 
 .analogy {
-    background: #171d25;
-    border: 1px solid #2b3644;
-    border-left: 4px solid #ffb454;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
     border-radius: 8px;
     padding: 4px 16px 14px;
     margin: 16px 0;
@@ -89,12 +127,12 @@ body:has(.page:target) .home {
 
 .analogy h3 {
     margin: 12px 0 6px;
-    color: #ffb454;
+    color: var(--accent);
 }
 
 .analogy p {
     margin: 0;
-    color: #c5cfdb;
+    color: var(--text);
 }
 
 .controls {
@@ -111,31 +149,43 @@ body:has(.page:target) .home {
 
 .empty {
     margin: 0;
-    color: #8b98a8;
+    color: var(--muted);
     font-style: italic;
 }
 
-input[type="number"] {
-    width: 96px;
-    background: #171d25;
-    color: #e6edf3;
-    border: 1px solid #2b3644;
+input[type="number"],
+select {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--line);
     border-radius: 8px;
     padding: 9px 10px;
     font-size: 15px;
 }
 
-input[type="number"]:focus {
-    outline: none;
-    border-color: #4aa3ff;
+input[type="number"] {
+    width: 96px;
 }
 
-button:disabled {
+select {
+    min-width: 62px;
+}
+
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
     opacity: 0.45;
     cursor: not-allowed;
 }
 
-/* Tree drawings (Binary Tree and Binary Search Tree pages) */
+/* Tree drawings (all the tree pages). A node is filled with the accent
+   colour; the animation recolours it. */
 
 .tree-box {
     overflow-x: auto;
@@ -150,44 +200,48 @@ button:disabled {
 }
 
 .tree-edge {
-    stroke: #4a5565;
-    stroke-width: 2;
+    stroke: var(--line);
+    stroke-width: 3;
 }
 
 .tree-node circle {
-    fill: #22405f;
-    stroke: #4aa3ff;
-    stroke-width: 2;
+    fill: var(--accent);
+    stroke: var(--ink);
+    stroke-width: 3;
     transition: fill 0.2s, stroke 0.2s;
 }
 
 .tree-node text {
-    fill: #ffffff;
+    fill: var(--ink);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     text-anchor: middle;
     dominant-baseline: central;
 }
 
 .tree-node .tree-badge {
-    fill: #ffb454;
+    fill: var(--yellow);
     font-size: 11px;
 }
 
 .tree-node.current circle {
-    fill: #6b4a1f;
-    stroke: #ffb454;
+    fill: var(--yellow);
+    stroke: var(--text);
     stroke-width: 4;
 }
 
 .tree-node.visited circle {
-    fill: #17503a;
-    stroke: #3ddc97;
+    fill: var(--panel);
+    stroke: var(--mint);
+}
+
+.tree-node.visited text:not(.tree-badge) {
+    fill: var(--mint);
 }
 
 .tree-node.found circle {
-    fill: #1f6b4a;
-    stroke: #3ddc97;
+    fill: var(--mint);
+    stroke: var(--text);
     stroke-width: 4;
 }
 
@@ -195,7 +249,7 @@ button:disabled {
 
 .page>a {
     display: inline-block;
-    color: #4aa3ff;
+    color: var(--accent);
     text-decoration: none;
 }
 
