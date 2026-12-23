@@ -24,8 +24,9 @@
     flex: 1 1 180px;
     max-width: 260px;
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    border: 3px solid var(--accent);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 35%, transparent);
     padding: 4px 16px 12px;
 }
 

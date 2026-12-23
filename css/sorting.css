@@ -160,6 +160,16 @@
     accent-color: var(--accent);
 }
 
+/* A little bounce when a bar is compared or moved (off for reduced motion). */
+.bar.comparing,
+.bar.moving {
+    animation: bar-pop 0.25s ease-out;
+}
+
+@keyframes bar-pop {
+    50% { transform: scaleX(1.12); }
+}
+
 #sort-go {
     min-width: 76px;
 }
